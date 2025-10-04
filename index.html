@@ -3,105 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lesonar App</title>
+  <title>Lesonar - Stay Alert, Drive Smart, Avoid Fines</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    * {
       margin: 0;
       padding: 0;
-      background: linear-gradient(135deg, #210041, #001a40);
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       color: #fff;
+      background: linear-gradient(135deg, #210041, #001a40);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      height: 100vh;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .nav-logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 100px 20px 50px;
     }
-    .container {
-      max-width: 600px;
-      padding: 30px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+
+    .hero-content {
+      max-width: 900px;
     }
+
     .logo-wrapper {
       position: relative;
       display: inline-block;
-      margin-bottom: 20px;
+      margin-bottom: 30px;
     }
+
     .logo-glow {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 160px;
-      height: 160px;
+      width: 200px;
+      height: 200px;
       background: radial-gradient(circle, rgba(94,23,235,0.6), rgba(0,115,230,0.4), transparent 70%);
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      filter: blur(25px);
-      z-index: 0;
+      filter: blur(30px);
+      animation: pulse 3s ease-in-out infinite;
     }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
     .logo {
-      width: 120px;
+      width: 140px;
       height: auto;
       position: relative;
       z-index: 1;
     }
+
     h1 {
-      font-size: 2em;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-    p {
-      font-size: 1.1em;
+      font-size: 3.5em;
       margin-bottom: 20px;
-      color: #e0e0e0;
+      background: linear-gradient(135deg, #fff, #a0a0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .btn {
+
+    .tagline {
+      font-size: 1.4em;
+      margin-bottom: 30px;
+      color: #e0e0ff;
+      font-weight: 300;
+    }
+
+    .cta-btn {
       display: inline-block;
-      padding: 12px 24px;
-      margin: 10px 5px;
-      font-size: 1em;
+      padding: 16px 40px;
+      margin: 10px;
+      font-size: 1.1em;
       text-decoration: none;
       color: #fff;
       background: linear-gradient(135deg, #5e17eb, #0073e6);
-      border-radius: 10px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      font-weight: 600;
     }
-    .btn:hover {
-      opacity: 0.95;
-      transform: scale(1.05);
-      box-shadow: 0 4px 12px rgba(94, 23, 235, 0.5),
-                  0 6px 20px rgba(0, 115, 230, 0.4);
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(94, 23, 235, 0.6);
     }
-    .small-btn {
-      padding: 8px 16px;
-      font-size: 0.9em;
+
+    .features {
+      padding: 80px 20px;
+      background: rgba(255, 255, 255, 0.05);
     }
-    .links {
-      margin-top: 20px;
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 60px;
+    }
+
+    .features-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4em;
+      margin-bottom: 15px;
+      color: #a0d0ff;
+    }
+
+    .feature-card p, .feature-card ul {
+      color: #d0d0d0;
+      line-height: 1.6;
+    }
+
+    .feature-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 15px;
+    }
+
+    .feature-card li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .feature-card li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #5e17eb;
+      font-weight: bold;
+    }
+
+    .benefits {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .benefits-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .benefit-item {
+      padding: 25px;
+      background: rgba(94, 23, 235, 0.2);
+      border-radius: 15px;
+      border-left: 4px solid #5e17eb;
+    }
+
+    .benefit-item h3 {
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    footer {
+      padding: 40px 20px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #a0a0ff;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5em; }
+      .tagline { font-size: 1.1em; }
+      nav { padding: 15px 20px; }
+      .nav-links { gap: 15px; font-size: 0.9em; }
+      .features-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo-wrapper">
-      <div class="logo-glow"></div>
-      <img src="lesonar.png" alt="Lesonar Logo" class="logo">
+  <nav>
+    <div class="nav-logo">Lesonar</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="support.html">Support</a>
+      <a href="pp.html">Privacy</a>
+      <a href="terms.html">Terms</a>
     </div>
-    <h1>Lesonar</h1>
-    <p>Your road safety companion with speed radar alerts and GPS assistance.</p>
-    
-    <!-- Replace the # with your actual App Store link -->
-    <a href="#" class="btn">Download on the App Store</a>
-    
-    <div class="links">
-      <a href="terms.html" class="btn small-btn">Terms &amp; Conditions</a>
-      <a href="pp.html" class="btn small-btn">Privacy Policy</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="logo-wrapper">
+        <div class="logo-glow"></div>
+        <img src="lesonar.png" alt="Lesonar Logo" class="logo">
+      </div>
+      <h1>Stay Alert, Drive Smart, Avoid Fines</h1>
+      <p class="tagline">GPS speedometer with intelligent radar detection and sonar-style display</p>
+      <a href="#" class="cta-btn">Download on the App Store</a>
     </div>
-  </div>
+  </section>
+
+  <section id="features" class="features">
+    <h2 class="section-title">Powerful Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Real-Time Speed & Radar Detection</h3>
+        <p>Track your speed with precision while receiving instant alerts for speed cameras and traffic light cameras. The innovative sonar display makes radar locations immediately visible at a glance.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧭</div>
+        <h3>Complete Driving Information</h3>
+        <ul>
+          <li>GPS Speedometer with accurate real-time speed tracking</li>
+          <li>Altimeter showing elevation and altitude changes</li>
+          <li>Digital compass for precise navigation</li>
+          <li>Current location coordinates and address</li>
+          <li>Live weather conditions and forecasts</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Smart Safety Features</h3>
+        <ul>
+          <li>Sonar-style radar visualization for intuitive awareness</li>
+          <li>Speed limit warnings to prevent fines</li>
+          <li>Distance to nearby cameras and radars</li>
+          <li>Visual and audio alerts for approaching cameras</li>
+          <li>Works offline with GPS - no data connection required</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌤️</div>
+        <h3>Weather Integration</h3>
+        <p>Check current conditions before you drive. Temperature, precipitation, and forecast data help you plan safer trips and adjust your driving to conditions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Background Alerts</h3>
+        <p>You can listen to music or do what you want, and Lesonar warns you even when it's not active! Just make it run once!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <h2 class="section-title">Perfect For</h2>
+    <div class="benefits-list">
+      <div class="benefit-item">
+        <h3>Daily Commuters</h3>
+        <p>Avoid speed traps on your regular routes</p>
+      </div>
+      <div class="benefit-item">
+        <h3>Road Trip Travelers</h3>
+        <p>Explore new areas with confidence</p>
+      </div>
+      <div class="benefit-item">
+        <h3>Professional Drivers</h3>
+        <p>Maintain clean driving records</p>
+      </div>
+      <div class="benefit-item">
+        <h3>Safety-Conscious Drivers</h3>
+        <p>Drive more safely and confidently</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="support.html">Support</a>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <p>&copy; 2025 Lesonar. All rights reserved.</p>
+  </footer>
 </body>
 </html>

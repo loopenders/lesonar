@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesonar - Support</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #210041, #001a40);
+      color: #fff;
+      min-height: 100vh;
+      padding: 80px 20px 40px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .nav-logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff, #a0a0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 50px;
+      color: #d0d0d0;
+    }
+
+    .support-section {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+      color: #a0d0ff;
+    }
+
+    .faq-item {
+      margin-bottom: 30px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.3em;
+      margin-bottom: 10px;
+      color: #c0e0ff;
+    }
+
+    .faq-item p {
+      color: #d0d0d0;
+      line-height: 1.6;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(94, 23, 235, 0.2), rgba(0, 115, 230, 0.2));
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+    }
+
+    .email-link {
+      display: inline-block;
+      padding: 15px 35px;
+      margin-top: 20px;
+      font-size: 1.1em;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #5e17eb, #0073e6);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .email-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(94, 23, 235, 0.6);
+    }
+
+    .email-address {
+      font-size: 1.2em;
+      color: #a0d0ff;
+      margin-top: 10px;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: #a0a0a0;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #a0a0ff;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5em; }
+      nav { padding: 15px 20px; }
+      .nav-links { gap: 15px; font-size: 0.9em; }
+      .support-section { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Lesonar</a>
+    <div class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="support.html">Support</a>
+      <a href="pp.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Support</h1>
+    <p class="intro">We're here to help you get the most out of Lesonar</p>
+
+    <div class="support-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>How does Lesonar detect speed cameras?</h3>
+        <p>Lesonar uses GPS data combined with a comprehensive database of speed camera locations. The app continuously monitors your position and alerts you when you approach a known camera location, displaying it on our unique sonar-style interface.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does Lesonar work without an internet connection?</h3>
+        <p>Yes! Lesonar works completely offline using GPS. You don't need a data connection to track your speed, receive alerts, or view radar locations. An internet connection is only needed for weather updates and downloading the latest camera database.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Will I receive alerts when the app is in the background?</h3>
+        <p>Absolutely! One of Lesonar's key features is background alerts. Once you start the app, it will continue to monitor your location and provide speed camera warnings even when you're using other apps or listening to music.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How accurate is the speedometer?</h3>
+        <p>Lesonar's GPS speedometer is highly accurate, typically within 1-2 mph/kph. The accuracy depends on GPS signal strength, which is best in open areas with clear sky visibility.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How often is the camera database updated?</h3>
+        <p>Our camera database is regularly updated to ensure you have the most current information. The app will automatically download updates when connected to the internet.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does Lesonar drain my battery?</h3>
+        <p>Lesonar is optimized for battery efficiency. While GPS usage does consume battery, we've implemented power-saving features to minimize impact while maintaining accurate tracking and alerts.</p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h3>Need More Help?</h3>
+      <p>Can't find the answer you're looking for? Our support team is ready to assist you.</p>
+      <p class="email-address">loopenders@gmail.com</p>
+      <a href="mailto:loopenders@gmail.com" class="email-link">Contact Support</a>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pp.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+      <p>&copy; 2025 Lesonar. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
